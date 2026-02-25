@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our 1st Month Anniversary ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', cursive;
+        }
+
+        body {
+            height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            width: 90%;
+            max-width: 400px;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            margin-bottom: 10px;
+        }
+
+        .wedding-date {
+            background: #ffe4ec;
+            padding: 8px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            font-size: 16px;
+            color: #d6336c;
+            font-weight: bold;
+        }
+
+        p {
+            font-size: 20px;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .yes-btn {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.1);
+            background-color: #ff1e4d;
+        }
+
+        .no-btn {
+            background-color: #ccc;
+            position: relative;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        .heart {
+            font-size: 50px;
+            animation: heartbeat 1s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1);}
+            50% { transform: scale(1.2);}
+            100% { transform: scale(1);}
+        }
+    </style>
+</head>
+<body>
+
+<!-- REAL BGM (plays after first click) -->
+<audio id="bgm" loop>
+    <source src="Manappenin-Sathiyam.mp3" type="audio/mp3">
+</audio>
+
+<div class="container" id="page">
+    <div class="heart">❤️</div>
+    <h1>Happy 1 Month Anniversary 💖</h1>
+
+    <!-- Wedding Date -->
+    <div class="wedding-date">
+        💍 Married on: 25/01/2026 ❤️
+    </div>
+
+    <p id="question">Do you know how much I love you Santhosh? 🥺</p>
+
+    <div class="btn-container">
+        <button class="yes-btn" onclick="startLove()">Yes 💕</button>
+        <button class="no-btn" onmouseover="moveNo()">No 😝</button>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        "Are you happy being my husband Santhosh? 💞",
+        "Do you enjoy my cute surprises Abinaya made? 🎁",
+        "Will you always stay with me forever? 🥹",
+        "Do you love me more than yesterday? 😘",
+        "Are you ready for your anniversary surprise? 🎉"
+    ];
+
+    let index = 0;
+    let musicStarted = false;
+
+    function startLove() {
+        // Start music on first click (fix autoplay issue)
+        if (!musicStarted) {
+            const bgm = document.getElementById("bgm");
+            bgm.play().catch(() => {});
+            musicStarted = true;
+        }
+        nextQuestion();
+    }
+
+    function nextQuestion() {
+        if (index < questions.length) {
+            document.getElementById("question").innerText = questions[index];
+            index++;
+        } else {
+            showFinalMessage();
+        }
+    }
+
+    function moveNo() {
+        const noBtn = document.querySelector(".no-btn");
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 50);
+        noBtn.style.position = "absolute";
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+
+    function showFinalMessage() {
+        document.getElementById("page").innerHTML = `
+            <div class="heart">💖</div>
+            <h1>Happy 1st Month Anniversary ❤️</h1>
+            <div class="wedding-date">💍 Our Wedding Date: 25/01/2026 💕</div>
+            <p>
+            My Dearest Husband Santhosh ❤️<br><br>
+            From 25/01/2026, the day you married me,<br>
+            my life became more beautiful and meaningful 💖<br><br>
+            Thank you for loving me, caring for me,<br>
+            and holding my hand always 🥹💍<br><br>
+            I promise I will never leave your hand<br>
+            and will love you forever & always 💞<br><br>
+            — Your Loving Wife,<br>
+            <b>Abinaya ❤️</b>
+            </p>
+        `;
+        createHearts();
+    }
+
+    function createHearts() {
+        setInterval(() => {
+            const heart = document.createElement("div");
+            heart.innerText = "💖";
+            heart.style.position = "fixed";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.top = "-10px";
+            heart.style.fontSize = "24px";
+            heart.style.animation = "fall 3s linear";
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 3000);
+        }, 300);
+    }
+</script>
+
+</body>
+</html>
